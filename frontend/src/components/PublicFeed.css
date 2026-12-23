@@ -1,0 +1,511 @@
+/* =============================================
+   PUBLIC FEED — mockup UI
+   ============================================= */
+
+.pf-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 32px 40px;
+  max-width: 620px;
+}
+
+/* Notice banner */
+.pf-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: var(--color-muted-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 9px 13px;
+  font-size: 12px;
+  color: var(--color-ink-4);
+  line-height: 1.5;
+}
+.pf-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+/* Feed card wrapper — animasi fade saat grup berganti */
+.pf-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2px 20px;
+  animation: pf-fade-in 0.35s ease;
+}
+
+/* ── Individual post ── */
+.pf-post {
+  display: flex;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.pf-post:last-child { border-bottom: none; }
+
+/* Left: avatar + line */
+.pf-post-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 38px;
+}
+
+.pf-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.pf-thread-line {
+  flex: 1;
+  width: 1.5px;
+  background: var(--color-border);
+  margin-top: 6px;
+  border-radius: 1px;
+  min-height: 16px;
+}
+
+/* Right: content */
+.pf-post-right { flex: 1; min-width: 0; }
+
+/* Header row */
+.pf-post-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.pf-post-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.pf-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.pf-verified { flex-shrink: 0; }
+
+/* username & dot hidden — not in screenshot */
+.pf-username { display: none; }
+.pf-dot      { display: none; }
+
+.pf-time {
+  font-size: 13px;
+  color: var(--color-ink-4);
+  white-space: nowrap;
+}
+
+/* Post text */
+.pf-text {
+  font-size: 15px;
+  color: var(--color-ink-2);
+  line-height: 1.65;
+  margin: 0 0 10px;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* Image */
+.pf-image-wrap {
+  margin-bottom: 10px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--color-muted-bg);
+}
+
+.pf-image {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Actions */
+.pf-actions {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 6px;
+  margin-left: -8px;
+}
+
+.pf-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-4);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, transform 0.1s;
+  line-height: 1;
+}
+
+.pf-action:hover  { background: var(--color-muted-bg); color: var(--color-ink-2); }
+.pf-action:active { transform: scale(0.88); }
+
+/* Three-dot menu */
+.pf-menu-wrap { position: relative; }
+
+.pf-menu-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px;
+  border: none; background: transparent;
+  color: var(--color-ink-5); border-radius: var(--radius-sm);
+  cursor: pointer; transition: background 0.12s, color 0.12s;
+}
+.pf-menu-btn:hover { background: var(--color-muted-bg); color: var(--color-ink-2); }
+
+.pf-menu-dropdown {
+  position: absolute;
+  top: calc(100% + 4px); right: 0;
+  min-width: 160px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  overflow: hidden;
+  animation: menu-in 0.1s ease;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pf-menu-item {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 10px 14px;
+  border: none; background: transparent;
+  font-family: var(--font-sans); font-size: 13px; font-weight: 500;
+  color: var(--color-ink-2); cursor: pointer; text-align: left;
+  transition: background 0.1s;
+}
+.pf-menu-item:hover { background: var(--color-bg); }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .pf-wrap {
+    padding: 16px 14px 80px;
+    max-width: 100%;
+  }
+}
+
+/* Bookmark button pushed to the right */
+.pf-action--bookmark {
+  margin-left: auto;
+}
+
+/* Like aktif */
+.pf-action--liked {
+  color: #e11d48;
+}
+
+.pf-action--liked:hover {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.pf-action--liked svg {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(1.15);
+}
+
+/* ── Comment area ── */
+.pf-comment-area {
+  border-top: 1px solid var(--color-border);
+  padding: 12px 0 16px 50px; /* indent to align with post content */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: comment-in 0.18s ease;
+}
+
+@keyframes comment-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Comment list */
+.pf-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pf-comment-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.pf-comment-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pf-comment-body { flex: 1; min-width: 0; }
+
+.pf-comment-header {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.pf-comment-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.pf-comment-time {
+  font-size: 11px;
+  color: var(--color-ink-5);
+}
+
+.pf-comment-text {
+  font-size: 13.5px;
+  color: var(--color-ink-2);
+  line-height: 1.55;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* Input row */
+.pf-comment-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pf-comment-my-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pf-comment-input {
+  flex: 1;
+  border: 1px solid var(--color-border-md);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pf-comment-input:focus {
+  border-color: var(--color-ink);
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(16,16,16,0.06);
+}
+
+.pf-comment-input::placeholder { color: var(--color-ink-4); }
+
+.pf-comment-send {
+  padding: 7px 16px;
+  background: var(--color-ink);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.pf-comment-send:hover:not(:disabled) { background: #333; }
+.pf-comment-send:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Comment icon active state */
+.pf-action--comment-active {
+  color: var(--color-ink-2);
+}
+
+@media (max-width: 768px) {
+  .pf-comment-area { padding-left: 0; }
+}
+
+/* Repost aktif */
+.pf-action--reposted {
+  color: #16a34a;
+}
+
+.pf-action--reposted:hover {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+/* Share dropdown — posisi ke kiri agar tidak keluar layar */
+.pf-share-dropdown {
+  right: 0;
+  left: auto;
+}
+
+/* Share icon aktif */
+.pf-action--share-active {
+  color: var(--color-ink-2);
+  background: var(--color-muted-bg);
+}
+
+/* Bookmark aktif */
+.pf-action--bookmarked {
+  color: var(--color-ink);
+}
+
+.pf-action--bookmarked:hover {
+  background: var(--color-muted-bg);
+  color: var(--color-ink);
+}
+
+.pf-action--bookmarked svg {
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scale(1.1);
+}
+
+/* ── Auto-rotate: single post card ── */
+.pf-card--single {
+  animation: pf-fade-in 0.4s ease;
+}
+
+@keyframes pf-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Dot indicator ── */
+.pf-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.pf-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-border-md);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.pf-dot--active {
+  background: var(--color-ink);
+  transform: scale(1.3);
+}
+
+.pf-dot:hover:not(.pf-dot--active) {
+  background: var(--color-ink-4);
+}
+
+/* Feed group fade-in animation */
+@keyframes pf-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Verified badge */
+.pf-verified { color: #3b82f6; }
+
+/* ── Info bar (countdown + grup indicator) ── */
+.pf-info-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pf-countdown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-ink-4);
+  line-height: 1;
+}
+
+.pf-countdown svg { flex-shrink: 0; }
+
+.pf-countdown strong {
+  color: var(--color-ink-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 18px;
+  display: inline-block;
+  text-align: right;
+}
+
+.pf-group-label {
+  font-size: 11px;
+  color: var(--color-ink-5);
+  font-weight: 500;
+}
+
+/* ── Feed change notification ── */
+.pf-notif {
+  font-size: 13px;
+  font-weight: 600;
+  color: #16a34a;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-md);
+  padding: 8px 14px;
+  animation: notif-in-out 2.5s ease forwards;
+}
+
+@keyframes notif-in-out {
+  0%   { opacity: 0; transform: translateY(-6px); }
+  12%  { opacity: 1; transform: translateY(0); }
+  70%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-4px); }
+}

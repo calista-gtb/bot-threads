@@ -1,0 +1,183 @@
+/* =============================================
+   SETTINGS PAGE
+   ============================================= */
+
+.ts-settings {
+  padding: 28px 0 40px;
+  max-width: 540px;
+}
+
+.ts-settings-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 24px;
+  letter-spacing: -0.4px;
+}
+
+/* ── Section ── */
+.ts-settings-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.ts-settings-section-title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-ink-4);
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 14px 20px 8px;
+  margin: 0;
+}
+
+/* ── Individual setting row ── */
+.ts-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ts-setting-info { flex: 1; min-width: 0; }
+
+.ts-setting-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-bottom: 3px;
+  cursor: pointer;
+}
+
+.ts-setting-desc {
+  font-size: 12.5px;
+  color: var(--color-ink-4);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Toggle switch ── */
+.ts-toggle {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  border: none;
+  background: var(--color-border-md);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+  padding: 0;
+}
+
+.ts-toggle--on {
+  background: var(--color-ink);
+}
+
+.ts-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: block;
+}
+
+.ts-toggle--on .ts-toggle-thumb {
+  transform: translateX(18px);
+}
+
+/* ── Notice ── */
+.ts-settings-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.ts-settings-notice--warn {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.ts-settings-notice svg { flex-shrink: 0; margin-top: 1px; }
+
+.ts-setting-badge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-ink-4);
+  margin-left: 8px;
+}
+
+.ts-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ts-settings-notice--error {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+.ts-settings-notice--info {
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0c4a6e;
+}
+
+/* ── Preset rows ── */
+.ts-preset-empty { font-size:13px; color:var(--color-ink-4); padding:12px 20px; margin:0; }
+.ts-preset-row   { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:14px 20px; border-top:1px solid var(--color-border); }
+.ts-preset-info  { flex:1; min-width:0; }
+.ts-preset-name-row { display:flex; align-items:center; gap:7px; margin-bottom:3px; }
+.ts-preset-name  { font-size:13.5px; font-weight:600; color:var(--color-ink); }
+.ts-preset-default-badge { font-size:10px; font-weight:700; background:var(--color-ink); color:#fff; border-radius:20px; padding:1px 7px; }
+.ts-preset-times { font-size:12.5px; color:var(--color-ink-3); margin-bottom:5px; }
+.ts-preset-days  { display:flex; gap:4px; flex-wrap:wrap; }
+.ts-preset-day   { font-size:11px; padding:2px 7px; border-radius:20px; border:1px solid var(--color-border); color:var(--color-ink-5); }
+.ts-preset-day--on { background:var(--color-ink); color:#fff; border-color:var(--color-ink); }
+.ts-preset-actions { display:flex; gap:5px; flex-shrink:0; }
+.ts-preset-btn   { padding:5px 11px; border:1px solid var(--color-border-md); background:#fff; border-radius:7px; font-family:var(--font-sans); font-size:12px; color:var(--color-ink-3); cursor:pointer; white-space:nowrap; transition:background 0.12s; }
+.ts-preset-btn:hover { background:var(--color-muted-bg); }
+.ts-preset-btn--default { color:#2563eb; border-color:#bfdbfe; }
+.ts-preset-btn--del { color:var(--color-red); border-color:#fecaca; }
+.ts-preset-btn--del:hover { background:#fff5f5; }
+.ts-preset-add-row { padding:12px 20px; }
+.ts-preset-add-btn { padding:7px 16px; background:var(--color-ink); color:#fff; border:none; border-radius:9px; font-family:var(--font-sans); font-size:13px; font-weight:600; cursor:pointer; }
+
+/* ── Preset Modal ── */
+.preset-modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.35); z-index:500; display:flex; align-items:center; justify-content:center; padding:20px; }
+.preset-modal-box { background:#fff; border-radius:16px; box-shadow:0 20px 60px rgba(0,0,0,0.12); width:100%; max-width:400px; overflow:hidden; }
+.preset-modal-header { display:flex; align-items:center; justify-content:space-between; padding:14px 18px 12px; border-bottom:1px solid var(--color-border); font-family:var(--font-display); font-size:14.5px; font-weight:700; color:var(--color-ink); }
+.preset-modal-close { background:var(--color-muted-bg); border:none; width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:11px; }
+.preset-modal-body { padding:16px 18px; display:flex; flex-direction:column; gap:12px; }
+.ts-pm-field     { display:flex; flex-direction:column; gap:5px; }
+.ts-pm-field label { font-size:12.5px; font-weight:600; color:var(--color-ink-2); }
+.ts-pm-input     { border:1px solid var(--color-border-md); border-radius:8px; padding:8px 10px; font-family:var(--font-sans); font-size:13.5px; color:var(--color-ink); outline:none; }
+.ts-pm-input:focus { border-color:var(--color-ink); box-shadow:0 0 0 3px rgba(16,16,16,0.06); }
+.ts-pm-hint      { font-size:11px; color:var(--color-ink-5); margin:0; }
+.ts-pm-days      { display:flex; gap:5px; flex-wrap:wrap; }
+.ts-pm-day       { padding:5px 10px; border:1px solid var(--color-border-md); border-radius:7px; font-family:var(--font-sans); font-size:12px; color:var(--color-ink-3); cursor:pointer; background:#fff; }
+.ts-pm-day--on   { background:var(--color-ink); color:#fff; border-color:var(--color-ink); }
+.ts-pm-check     { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--color-ink-2); cursor:pointer; }
+.ts-pm-err       { font-size:12px; color:var(--color-red); background:#fff5f5; border:1px solid #fecaca; border-radius:7px; padding:7px 10px; margin:0; }
+.ts-pm-actions   { display:flex; gap:8px; justify-content:flex-end; }
+.ts-pm-cancel    { padding:8px 16px; background:transparent; color:var(--color-ink-3); border:1px solid var(--color-border-md); border-radius:9px; font-family:var(--font-sans); font-size:13px; cursor:pointer; }
+.ts-pm-save      { padding:8px 18px; background:var(--color-ink); color:#fff; border:none; border-radius:9px; font-family:var(--font-sans); font-size:13px; font-weight:700; cursor:pointer; }

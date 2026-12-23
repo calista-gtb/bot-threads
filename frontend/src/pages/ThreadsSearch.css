@@ -1,0 +1,241 @@
+/* =============================================
+   THREADS SEARCH
+   ============================================= */
+
+.ts-wrap {
+  padding: 28px 0 0;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Search bar ── */
+.ts-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e5e3;
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: #9ca3af;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.ts-bar:focus-within {
+  border-color: #101010;
+  box-shadow: 0 0 0 3px rgba(16,16,16,0.06);
+}
+
+.ts-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: #101010;
+  outline: none;
+}
+
+.ts-bar input::placeholder { color: #9ca3af; }
+
+.ts-clear {
+  display: flex; align-items: center;
+  background: none; border: none; color: #9ca3af;
+  cursor: pointer; padding: 2px; border-radius: 4px;
+  transition: color 0.12s;
+}
+.ts-clear:hover { color: #374151; }
+
+.ts-btn {
+  background: #101010; color: #fff; border: none;
+  border-radius: 10px; padding: 7px 16px;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: background 0.15s;
+}
+.ts-btn:hover:not(:disabled) { background: #333; }
+.ts-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Tabs ── */
+.ts-tabs {
+  display: flex;
+  gap: 4px;
+  background: #f5f5f4;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.ts-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ts-tab:hover { color: #374151; background: rgba(255,255,255,0.6); }
+
+.ts-tab--active {
+  background: #ffffff;
+  color: #101010;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+/* ── Notice ── */
+.ts-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fafaf9;
+  border: 1px solid #f0f0ee;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.ts-notice svg { flex-shrink: 0; margin-top: 1px; color: #9ca3af; }
+.ts-notice code {
+  background: #f0f0ee; border-radius: 4px;
+  padding: 1px 5px; font-size: 11px; color: #374151;
+}
+
+/* ── Error ── */
+.ts-error { font-size: 13px; color: #dc2626; }
+
+/* ── Empty state ── */
+.ts-empty {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 8px;
+  padding: 48px 24px;
+  background: #fff;
+  border: 1px solid #f0f0ee;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.ts-empty p { font-size: 14px; color: #6b7280; margin: 0; }
+
+.ts-user-note {
+  font-size: 12px; color: #9ca3af;
+  line-height: 1.6; max-width: 360px;
+}
+
+/* ── Results ── */
+.ts-results-count {
+  font-size: 12px; color: #9ca3af; margin: 0 0 8px;
+}
+
+.ts-results-feed {
+  background: #fff;
+  border: 1px solid #f0f0ee;
+  border-radius: 16px;
+  padding: 4px 20px;
+}
+
+/* ── User card ── */
+.ts-user-card {
+  display: flex;
+  gap: 14px;
+  background: #fff;
+  border: 1px solid #f0f0ee;
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.ts-user-av {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #101010; color: #fff;
+  font-size: 16px; font-weight: 700;
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+
+.ts-user-info {
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.ts-user-name-row {
+  display: flex; align-items: center; gap: 6px;
+}
+
+.ts-user-name {
+  font-size: 15px; font-weight: 700; color: #101010;
+}
+
+.ts-user-verified { color: #3b82f6; flex-shrink: 0; }
+
+.ts-user-you {
+  font-size: 10px; font-weight: 600; color: #6b7280;
+  background: #f5f5f4; border: 1px solid #e5e5e3;
+  border-radius: 20px; padding: 1px 7px;
+}
+
+.ts-user-username { font-size: 13px; color: #9ca3af; }
+
+.ts-user-bio {
+  font-size: 13px; color: #374151;
+  line-height: 1.5; margin: 4px 0 0;
+}
+
+.ts-user-followers {
+  font-size: 12px; color: #6b7280; margin-top: 4px;
+}
+
+/* ── Skeleton ── */
+.ts-skel-list {
+  background: #fff;
+  border: 1px solid #f0f0ee;
+  border-radius: 16px;
+  padding: 8px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.ts-skel-item {
+  display: flex; gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f5f5f4;
+}
+.ts-skel-item:last-child { border-bottom: none; }
+
+.ts-skel-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #f0f0ee; flex-shrink: 0;
+  animation: shimmer 1.4s infinite;
+}
+.ts-skel-av--lg { width: 52px; height: 52px; }
+
+.ts-skel-lines {
+  flex: 1; display: flex;
+  flex-direction: column; gap: 8px; padding-top: 4px;
+}
+
+.ts-skel-line {
+  height: 12px; background: #f0f0ee;
+  border-radius: 6px; animation: shimmer 1.4s infinite;
+}
+.ts-skel-line--name  { width: 120px; }
+.ts-skel-line--text  { width: 100%; }
+.ts-skel-line--short { width: 60%; }
+
+@keyframes shimmer { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+/* ── Hint ── */
+.ts-hint {
+  padding: 32px 0; text-align: center;
+}
+.ts-hint p { font-size: 13px; color: #9ca3af; margin: 0; }

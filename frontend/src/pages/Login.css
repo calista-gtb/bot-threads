@@ -1,0 +1,228 @@
+/* =============================================
+   LOGIN PAGE
+   ============================================= */
+
+.login-page {
+  min-height: 100vh;
+  background: #fafaf9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Soft background orbs */
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb--1 {
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(0,0,0,0.04) 0%, transparent 70%);
+  top: -120px;
+  right: -80px;
+}
+
+.bg-orb--2 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(0,0,0,0.03) 0%, transparent 70%);
+  bottom: -80px;
+  left: -60px;
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Logo */
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: #101010;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.logo-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #101010;
+  letter-spacing: -0.5px;
+}
+
+/* Card */
+.login-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e8e8e5;
+  border-radius: 24px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.04),
+    0 8px 32px rgba(0,0,0,0.06),
+    0 24px 64px rgba(0,0,0,0.04);
+}
+
+/* Threads icon wrapper */
+.threads-icon-wrap {
+  width: 80px;
+  height: 80px;
+  background: #f5f5f4;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 24px;
+  border: 1px solid #ebebea;
+}
+
+/* Title */
+.login-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #101010;
+  text-align: center;
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+}
+
+/* Description */
+.login-desc {
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.65;
+  margin: 0 0 28px;
+  max-width: 320px;
+}
+
+/* Dot decoration */
+.dot-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 28px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d1d5db;
+}
+
+.dot--mid {
+  width: 8px;
+  height: 8px;
+  background: #9ca3af;
+}
+
+/* Login button */
+.btn-login {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #101010;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+  letter-spacing: 0.1px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+
+.btn-login:hover {
+  background: #2a2a2a;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* Footnote */
+.login-footnote {
+  font-size: 12px;
+  color: #9ca3af;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Footer */
+.login-footer {
+  font-size: 12px;
+  color: #c4c4bc;
+  text-align: center;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 20px 16px;
+    gap: 24px;
+  }
+
+  .login-card {
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .login-title {
+    font-size: 20px;
+  }
+
+  .threads-icon-wrap {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Error message */
+.login-error {
+  margin-top: 12px;
+  color: #e53e3e;
+  font-size: 0.85rem;
+  text-align: center;
+}

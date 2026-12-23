@@ -1,0 +1,125 @@
+/* =============================================
+   FEED CONFIRM MODAL
+   ============================================= */
+
+/* Backdrop */
+.fcm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fcm-backdrop-in 0.18s ease;
+}
+
+@keyframes fcm-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Modal box */
+.fcm-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+  padding: 32px 28px 24px;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: fcm-box-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fcm-box-in {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* Icon */
+.fcm-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--color-muted-bg);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+/* Title */
+.fcm-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: center;
+  margin: 0 0 10px;
+  letter-spacing: -0.3px;
+}
+
+/* Description */
+.fcm-desc {
+  font-size: 14px;
+  color: var(--color-ink-3);
+  text-align: center;
+  line-height: 1.6;
+  margin: 0 0 28px;
+  max-width: 280px;
+}
+
+/* Buttons */
+.fcm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.fcm-btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: var(--color-ink);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: -0.1px;
+}
+
+.fcm-btn-primary:hover  { background: #2a2a2a; }
+.fcm-btn-primary:active { transform: scale(0.98); }
+
+.fcm-btn-secondary {
+  width: 100%;
+  padding: 11px;
+  background: transparent;
+  color: var(--color-ink-3);
+  border: 1px solid var(--color-border-md);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.fcm-btn-secondary:hover { background: var(--color-muted-bg); color: var(--color-ink-2); }
+
+/* Mobile */
+@media (max-width: 480px) {
+  .fcm-box {
+    padding: 28px 20px 20px;
+    max-width: 100%;
+    border-radius: var(--radius-xl);
+  }
+}

@@ -1,0 +1,126 @@
+.threads-profile {
+  padding: 28px 0 0;
+  max-width: 560px;
+}
+
+.threads-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.threads-profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #101010;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.threads-profile-name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #101010;
+  margin: 0 0 4px;
+}
+
+.threads-profile-username {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.threads-profile-stats {
+  display: flex;
+  gap: 0;
+  background: #ffffff;
+  border: 1px solid #f0f0ee;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.threads-profile-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.threads-profile-stat-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #101010;
+}
+
+.threads-profile-stat-label {
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.threads-profile-stat-divider {
+  width: 1px;
+  background: #f0f0ee;
+  margin: 0 8px;
+}
+
+.threads-profile-posts-header {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #101010;
+  border-bottom: 2px solid #101010;
+  padding-bottom: 10px;
+  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.threads-profile-empty {
+  font-size: 14px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 40px 0;
+}
+
+.threads-profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.threads-profile-post {
+  background: #ffffff;
+  border: 1px solid #f0f0ee;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.threads-profile-post-text {
+  font-size: 14px;
+  color: #374151;
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.threads-profile-post-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.threads-profile-post-time {
+  margin-left: auto;
+}
